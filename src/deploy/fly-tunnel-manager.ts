@@ -3,6 +3,7 @@ import type { DurableMap } from "../persistence/durable-map.ts";
 import { createSweeper } from "../util/sweeper.ts";
 import { claimFlyPeer, createEcsTaskStopped, recordStoppedFlyPeers, type FlyPeerClaim } from "./fly-peer-claims.ts";
 import { startFlyPrivateTunnel, type FlyPrivateTunnel } from "./fly-private-tunnel.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export interface FlyWireguardPeer {
   id: string;
@@ -80,7 +81,7 @@ export function createFlyTunnelManager(opts: {
     const uri = new URL(opts.metadataUri);
     if (uri.protocol !== "http:" || uri.hostname !== "169.254.170.2")
       throw new Error("Fly private connectivity requires ECS task metadata");
-    const response = await fetch(`${uri.href.replace(/\/$/, "")}/task`, { signal: AbortSignal.timeout(5000) });
+    const response = await fetch(`${trimTrailingSlashes(uri.href)}/task`, { signal: AbortSignal.timeout(5000) });
     if (!response.ok) throw new Error("Unable to read ECS task identity for Fly private connectivity");
     const metadata = (await response.json()) as { TaskARN?: string; Cluster?: string; LaunchType?: string };
     if (metadata.LaunchType !== "FARGATE" || !metadata.TaskARN || !metadata.Cluster)

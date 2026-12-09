@@ -5,6 +5,7 @@ import type { ModelOverlay } from "./model-overlay.ts";
 import type { ModelCredentialStore } from "./model-credential-store.ts";
 import { providerBaseUrl } from "./provider-endpoints.ts";
 import { readBoundedText } from "../util/bytes.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export const modelLookupInput = z.strictObject({
   provider: z.enum(["openai", "anthropic"]),
@@ -71,7 +72,7 @@ export async function lookupModel(
         input.provider === "anthropic"
           ? { "x-api-key": key, "anthropic-version": "2023-06-01" }
           : { authorization: `Bearer ${key}` };
-      const response = await fetcher(base.replace(/\/$/, "") + suffix + encodeURIComponent(input.id), {
+      const response = await fetcher(trimTrailingSlashes(base) + suffix + encodeURIComponent(input.id), {
         headers,
         signal: AbortSignal.timeout(5000),
         redirect: "error",

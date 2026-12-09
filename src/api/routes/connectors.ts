@@ -28,6 +28,7 @@ import { audit, isObj, requirePersonAuthority, resolveSelfRead } from "./shared.
 import type { ApiCtx, BaseCtx, Route } from "./route.ts";
 import { forInboxLoopsPeople } from "./loops.ts";
 import { returnPathSession } from "../../connectors/connection-wake.ts";
+import { trimTrailingSlashes } from "../../util/text.ts";
 
 const OAUTH_STATE_MAX_AGE_MS = 10 * 60_000;
 function oauthStateKeys(deps: ServerDeps, signingKeys: string[] | undefined): string[] {
@@ -317,11 +318,11 @@ async function consentMint(ctx: ApiCtx): Promise<void> {
   if (!oauthProvider(provider))
     return sendJson(res, 404, { error: "not_found", message: `unknown OAuth provider: ${provider}` });
   const accountType = parseAccountType(typeof b.accountType === "string" ? b.accountType : null);
-  const base = deps.publicUrl ? deps.publicUrl.replace(/\/$/, "") : "";
+  const base = deps.publicUrl ? trimTrailingSlashes(deps.publicUrl) : "";
   const intendedPrincipalId = personKey(typeof b.intendedPrincipalId === "string" ? b.intendedPrincipalId : "");
   if (intendedPrincipalId && !samePerson(intendedPrincipalId, capability.actorId)) {
     const selfConnect = deps.portalUrl
-      ? `send them ${deps.portalUrl.replace(/\/$/, "")}/connect/${encodeURIComponent(provider)}/self-connect (no token needed; signing in there is what identifies them)`
+      ? `send them ${trimTrailingSlashes(deps.portalUrl)}/connect/${encodeURIComponent(provider)}/self-connect (no token needed; signing in there is what identifies them)`
       : "tell them to open the Connectors page in the org's web UI and connect it themselves";
     return sendJson(res, 400, {
       error: "bad_request",
@@ -405,7 +406,7 @@ async function oauthStart(ctx: ApiCtx): Promise<void> {
 async function browserOAuthStart(ctx: ApiCtx): Promise<void> {
   if (!ctx.actor || !ctx.deps.portalUrl)
     return sendJson(ctx.res, 401, { error: "unauthorized", message: "portal identity required" });
-  const base = ctx.deps.portalUrl.replace(/\/$/, "");
+  const base = trimTrailingSlashes(ctx.deps.portalUrl);
   const provider = ctx.params.provider!;
   const body = isObj(ctx.body) ? ctx.body : {};
   const returnTo = appReturnPath(body, safeReturnTo(body.returnTo) ?? keychainRowPath(provider));

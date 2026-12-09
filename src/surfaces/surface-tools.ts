@@ -64,6 +64,7 @@ import { mentionedUserIds } from "../slack/mrkdwn.ts";
 import type { DeliveryStore } from "../delivery/delivery-store.ts";
 import type { Item } from "../sessions/items.ts";
 import type { OrchestratorDeps, OrchestratorInput } from "../core/orchestrator/types.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 const SURFACE_READ_MAX = 200;
 const SURFACE_SEARCH_DEFAULT = 10;
@@ -782,7 +783,7 @@ export function createSurfaceToolDeps(ctx: SurfaceToolsContext): SurfaceToolDeps
               "Reading this conversation's history needs no personal login, so read it before concluding anything is missing; " +
               "only if the message is elsewhere, and a person asked, point them at " +
               (deps.publicWebUrl
-                ? `${deps.publicWebUrl.replace(/\/$/, "")}/connect/slack/self-connect`
+                ? `${trimTrailingSlashes(deps.publicWebUrl)}/connect/slack/self-connect`
                 : "the web UI's Connectors page") +
               " to connect their Slack (signing in there identifies them; no link needs minting) " +
               "instead of concluding the message doesn't exist; " +

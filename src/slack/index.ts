@@ -259,7 +259,7 @@ export async function startSlackPlugin(
   const historyRateLimitOptions = {
     managed: Boolean(cfg.installationId && cfg.sharedServiceUrl?.trim()),
     ...(cfg.webUiPublicUrl
-      ? { setupUrl: `${cfg.webUiPublicUrl.replace(/\/$/, "")}/settings/slack-settings?setup=slack` }
+      ? { setupUrl: `${trimTrailingSlashes(cfg.webUiPublicUrl)}/settings/slack-settings?setup=slack` }
       : {}),
   };
   const rateLimitNotice = createSlackRateLimitNotice({

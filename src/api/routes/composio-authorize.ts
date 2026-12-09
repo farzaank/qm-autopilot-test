@@ -21,6 +21,7 @@ import { returnPathSession } from "../../connectors/connection-wake.ts";
 import { isToolkitId } from "../../mcp/connector-apps.ts";
 import { audit, isObj, requirePersonAuthority } from "./shared.ts";
 import type { ApiCtx, Route } from "./route.ts";
+import { trimTrailingSlashes } from "../../util/text.ts";
 
 export function composioCallbackUrl(publicUrl: string | undefined, returnTo: unknown, state: unknown): string | null {
   if (!publicUrl || typeof returnTo !== "string" || typeof state !== "string" || !/^[a-zA-Z0-9_-]{20,100}$/.test(state))
@@ -29,7 +30,7 @@ export function composioCallbackUrl(publicUrl: string | undefined, returnTo: unk
     return null;
   const base = new URL(publicUrl);
   const target = new URL(returnTo, base);
-  const prefix = base.pathname.replace(/\/$/, "");
+  const prefix = trimTrailingSlashes(base.pathname);
   if (
     target.origin !== base.origin ||
     !(

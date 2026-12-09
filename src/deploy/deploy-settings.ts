@@ -3,6 +3,7 @@ import { porterLocatorPresent, porterApiBaseUrl } from "../sandbox/sandbox-setti
 import { numEnvStrict, optNum } from "../util/env.ts";
 import { commitShaSchema } from "../util/ids.ts";
 import { isDnsName } from "../../plugins/chassis/src/dns-label.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export interface DeploySettings {
   deployProvider: "docker" | "aws" | "fly" | "porter" | "e2b" | "render";
@@ -158,7 +159,7 @@ function deployAppsEnv(
   if (!secret || !loginUrl) return {};
   return {
     deployAppsSessionSecret: secret,
-    deployAppsLoginUrl: loginUrl.replace(/\/$/, ""),
+    deployAppsLoginUrl: trimTrailingSlashes(loginUrl),
     deployAppsLoginPath: loginPath,
   };
 }

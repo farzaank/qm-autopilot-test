@@ -8,6 +8,7 @@ import { errMessage, reportFailure } from "../../util/errors.ts";
 import { ACCOUNT_ID, composioUserId, credential, request, wakeComposioLink } from "./composio.ts";
 import { audit } from "./shared.ts";
 import type { ApiCtx, Route } from "./route.ts";
+import { trimTrailingSlashes } from "../../util/text.ts";
 
 async function completeAuth(ctx: ApiCtx): Promise<void> {
   ctx.res.setHeader("cache-control", "no-store");
@@ -60,7 +61,7 @@ async function completeAuth(ctx: ApiCtx): Promise<void> {
   const target =
     saved?.url && saved.expiresAt > Date.now()
       ? new URL(saved.url, base)
-      : new URL("./?view=settings", `${ctx.deps.portalUrl!.replace(/\/$/, "")}/`);
+      : new URL("./?view=settings", `${trimTrailingSlashes(ctx.deps.portalUrl!)}/`);
   if (target.origin !== base.origin) return sendJson(ctx.res, 400, { error: "invalid_return_url" });
   ctx.res.writeHead(303, { location: target.href });
   ctx.res.end();

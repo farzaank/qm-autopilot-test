@@ -444,6 +444,7 @@ import { createGenericChatApprovals, genericChatApprovalCardRoute } from "./surf
 import { createGenericChatNotices, genericChatRunNotice } from "./surfaces/generic-chat/notices.ts";
 import { GENERIC_CHAT, genericChatOrganizationBearer } from "./surfaces/generic-chat/protocol.ts";
 import { type probeModel, type ProviderKeys } from "./model/model-runtime.ts";
+import { trimTrailingSlashes } from "./util/text.ts";
 
 export interface Runtime {
   start(services?: BackgroundServices): void;
@@ -1366,7 +1367,7 @@ export function buildApp(
     ...(keychain ? { userTokens: keychain } : {}),
     ...(config.publicWebUrl
       ? {
-          signInUrl: (id: string) => `${config.publicWebUrl!.replace(/\/$/, "")}${keychainRowPath(id)}`,
+          signInUrl: (id: string) => `${trimTrailingSlashes(config.publicWebUrl!)}${keychainRowPath(id)}`,
         }
       : {}),
   });
@@ -2364,7 +2365,7 @@ export function buildApp(
   };
   const orchestrator = createOrchestrator(orchestratorDeps);
 
-  const recoveryAdminBase = config.chatWebUrl?.replace(/\/$/, "");
+  const recoveryAdminBase = config.chatWebUrl && trimTrailingSlashes(config.chatWebUrl);
   const recoveryAdminUrlFor = recoveryAdminBase
     ? (sessionId: string): string | undefined =>
         uuidSchema.safeParse(sessionId).success ? adminSessionUrl(recoveryAdminBase, sessionId) : undefined

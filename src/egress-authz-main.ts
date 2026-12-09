@@ -26,6 +26,7 @@ import { numEnv } from "./util/env.ts";
 import type { EgressPolicy, ScopeId } from "./types.ts";
 import { isNeverAllowedHost, isNeverAllowedIp, isPrivateNetworkIp } from "./util/network.ts";
 import { withTenant } from "./tenants/context.ts";
+import { trimTrailingSlashes } from "./util/text.ts";
 
 const OPEN: EgressPolicy = { allowedHosts: [], deniedHosts: [] };
 
@@ -174,7 +175,7 @@ export function createRelayAuditSink(
   signingSecret: string,
   fetchImpl: typeof fetch = fetch,
 ): EgressAuditRecorder & { flush(): Promise<void>; start(): void; stop(): void } {
-  const url = coreApiUrl.replace(/\/$/, "") + RELAY_PATH;
+  const url = trimTrailingSlashes(coreApiUrl) + RELAY_PATH;
   const pathWithQuery = new URL(url).pathname;
   const buffer: Array<Omit<EgressAuditRecord, "ts" | "source">> = [];
   let flushing = false;

@@ -11,6 +11,7 @@ import { slackBotManifestCreationUrl } from "../../../surfaces/slack-manifest.ts
 import { envSlackEligible, workspaceSlackBotToken } from "../../../slack/web-client.ts";
 import { resolveBranding } from "../../../resolution/branding.ts";
 import emojiData from "emoji-datasource/emoji.json" with { type: "json" };
+import { trimTrailingSlashes } from "../../../util/text.ts";
 
 type StandardEmojiEntry = [name: string, char: string, category: string];
 let standardEmojiCache: StandardEmojiEntry[] | undefined;
@@ -294,7 +295,7 @@ export async function slackOAuthCallback(ctx: ApiCtx): Promise<void> {
   const dot = state.indexOf(".");
   const target = dot > 0 ? state.slice(0, dot) : "base";
   const destPath = target === "base" ? "/settings/slack-settings" : `/personas/${encodeURIComponent(target)}`;
-  const base = (ctx.deps.publicUrl ?? ctx.deps.portalUrl ?? "").replace(/\/+$/, "");
+  const base = trimTrailingSlashes(ctx.deps.publicUrl ?? ctx.deps.portalUrl ?? "");
   const redirectTo = (query: string) => {
     ctx.res.writeHead(302, { location: `${base}${destPath}?${query}` });
     ctx.res.end();

@@ -61,6 +61,7 @@ import { deliversToOwner, withSharing } from "./app-cron-share.ts";
 import type { App, VisibleCron } from "./app.ts";
 import { ambientTenant, type Tenant } from "../tenants/context.ts";
 import { isOwnScopeBotWork, loadsScopeContext } from "../resolution/context-filter.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export interface CronCreateRequest {
   runtime?: Cron["runtime"];
@@ -888,7 +889,7 @@ export function createControlService(app: App, scheduler?: Scheduler): ControlSe
       try {
         const webhook = await app.createWebhook(input);
         const incomingPath = `/v1/webhooks/incoming/${webhook.id}`;
-        const base = publicBase ? publicBase.replace(/\/$/, "") : "";
+        const base = publicBase ? trimTrailingSlashes(publicBase) : "";
         return {
           ok: true,
           webhook,

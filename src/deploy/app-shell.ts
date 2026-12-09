@@ -1,4 +1,5 @@
 import { SHARE_BUTTON, SHARE_CSS, SHARE_JS, shareMarkup } from "./app-share-control.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export const APP_SHELL_PATH_PREFIX = "/__claw__/";
 
@@ -99,7 +100,7 @@ ${SHARE_CSS}
   if (window.top !== window.self) { document.body.className = "bare"; return; }
   window.__qmAppShell = true;
   const slug = ${JSON.stringify(opts.slug).replace(/</g, "\\u003c")};
-  const portal = ${JSON.stringify(opts.portalUrl.replace(/\/$/, "")).replace(/</g, "\\u003c")};
+  const portal = ${JSON.stringify(trimTrailingSlashes(opts.portalUrl)).replace(/</g, "\\u003c")};
   const app = document.getElementById("app");
   const panel = document.getElementById("panel");
   const chat = document.getElementById("chat");
