@@ -1,6 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { headSlice, snippet, tailSlice, jsonbStringify, trimTrailing, trimTrailingSlashes } from "../src/util/text.ts";
+import {
+  clampUtf8,
+  headSlice,
+  snippet,
+  tailSlice,
+  jsonbStringify,
+  trimTrailing,
+  trimTrailingSlashes,
+} from "../src/util/text.ts";
+
+test("clampUtf8 returns empty for a NaN budget", () => {
+  assert.equal(clampUtf8("abcdef", Number.NaN), "");
+  assert.equal(clampUtf8("abcdef", 0), "");
+  assert.equal(clampUtf8("abcdef", 3), "abc");
+});
 
 test("snippet returns empty for zero or negative max", () => {
   assert.equal(snippet("abcdef", 0), "");
