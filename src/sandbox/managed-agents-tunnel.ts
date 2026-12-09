@@ -2,6 +2,7 @@ import { createServer, type Server, type Socket } from "node:net";
 import { once } from "node:events";
 import type WebSocket from "ws";
 import { errText } from "../util/errors.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export const SANDBOX_AGENT_PORT = 8443;
 
@@ -31,7 +32,7 @@ export function tunnelUrl(apiBaseUrl: string, sessionId: string, remotePort: num
   if (url.protocol !== "http:" && url.protocol !== "https:")
     throw new Error(`DO_AGENTS_API_BASE_URL must be http(s), got ${url.protocol}`);
   url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-  url.pathname = `${url.pathname.replace(/\/$/, "")}/v2/agents/sessions/${sessionId}/port-forward/${remotePort}`;
+  url.pathname = `${trimTrailingSlashes(url.pathname)}/v2/agents/sessions/${sessionId}/port-forward/${remotePort}`;
   return url.toString();
 }
 

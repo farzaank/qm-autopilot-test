@@ -10,6 +10,7 @@ import { isObj } from "./shared.ts";
 import { withInternalAudience, type ApiCtx, type BaseCtx, type Route } from "./route.ts";
 import { actionApproved } from "../action-approval.ts";
 import { personalScope } from "../../types.ts";
+import { trimTrailingSlashes } from "../../util/text.ts";
 
 const FILTERS_MESSAGE = "every filter requires a non-empty path and at least one non-empty value";
 const VERIFICATION_MESSAGE = "a supported verification scheme and non-empty secret are required";
@@ -165,7 +166,7 @@ async function createWebhook(ctx: ApiCtx): Promise<void> {
 
 function inboundUrl(publicBase: string | undefined, id: string): string {
   const incomingPath = `/v1/webhooks/incoming/${id}`;
-  return publicBase ? `${publicBase.replace(/\/$/, "")}${incomingPath}` : incomingPath;
+  return publicBase ? `${trimTrailingSlashes(publicBase)}${incomingPath}` : incomingPath;
 }
 
 async function listWebhooks(ctx: ApiCtx): Promise<void> {

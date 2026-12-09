@@ -7,6 +7,7 @@ import { reportFailureAs, swallow } from "../util/errors.ts";
 import { isObj } from "../util/objects.ts";
 import { perTenant } from "../tenants/cache.ts";
 import { publicFetch } from "../util/network.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 export const ACCOUNT_TYPES = ["default", "personal", "company"] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
@@ -510,7 +511,7 @@ export function keychainRowPath(provider: string): string {
 }
 
 export function oauthCallbackUrl(base: string, provider: string): string {
-  return `${base.replace(/\/$/, "")}/v1/connectors/oauth/${encodeURIComponent(provider)}/callback`;
+  return `${trimTrailingSlashes(base)}/v1/connectors/oauth/${encodeURIComponent(provider)}/callback`;
 }
 
 export const CONNECTOR_HOSTS: readonly string[] = Object.values(PROVIDERS).flatMap((p) => p.hosts);

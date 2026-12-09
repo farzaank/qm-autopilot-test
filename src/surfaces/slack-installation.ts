@@ -20,6 +20,7 @@ import {
 import { sendJson } from "../api/http.ts";
 import { errMessage, swallow, swallowAs } from "../util/errors.ts";
 import { buildSlackAppManifest, slackBotManifestCreationUrl, slackOAuthAuthorizeUrl } from "./slack-manifest.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 const MAX_EVENT_BODY_BYTES = 5 * 1024 * 1024;
 const CONFIG_TOKEN_REFRESH_BUFFER_MS = 5 * 60_000;
@@ -282,7 +283,7 @@ export function createSlackInstallationStore(
     await deleteReplacedSecrets(secrets, liveConfigSecrets(prior), liveConfigSecrets(record));
   };
   const fetchImpl = opts?.fetchImpl ?? fetch;
-  const baseUrl = opts?.publicUrl?.replace(/\/+$/, "");
+  const baseUrl = opts?.publicUrl && trimTrailingSlashes(opts.publicUrl);
 
   const personaPrefix = `${orgId}:persona:`;
   const configTokenKey = `${orgId}:config-token`;

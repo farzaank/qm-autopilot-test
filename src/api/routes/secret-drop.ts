@@ -35,6 +35,7 @@ import {
   verifiedConversationSpeaker,
 } from "./shared.ts";
 import { reportFailureAs, swallow } from "../../util/errors.ts";
+import { trimTrailingSlashes } from "../../util/text.ts";
 
 const KEYCHAIN_HELP =
   "What you enter goes straight to the keychain over TLS and is encrypted at rest. It is never shown in chat. This link works once.";
@@ -481,7 +482,8 @@ async function mintDrop(ctx: ApiCtx): Promise<void> {
     deps.capabilityTokenCompression,
   );
   const formPath = `/drop/${dropId}/form?t=${encodeURIComponent(linkToken)}`;
-  const base = (deps.portalUrl ?? deps.publicUrl)?.replace(/\/$/, "");
+  const portalBase = deps.portalUrl ?? deps.publicUrl;
+  const base = portalBase && trimTrailingSlashes(portalBase);
   return sendJson(res, 200, { dropId, formPath, url: base ? `${base}${formPath}` : formPath });
 }
 

@@ -83,6 +83,7 @@ import type { App, AppDeps, ContextSummary, ProjectView, FileListPage, SessionVi
 import { toFileItem } from "./app-types.ts";
 import { SLACK } from "../surfaces/registry.ts";
 import { personLabel } from "../identity/person-names.ts";
+import { trimTrailingSlashes } from "../util/text.ts";
 
 type AppAccess = Pick<PublishedApp, "id" | "ownerScopeId" | "createdBy" | "createdInScope">;
 
@@ -92,7 +93,7 @@ function once<T>(decided: Map<string, Promise<T>>, key: string, decide: () => Pr
 }
 
 export function createAppHelpers(deps: AppDeps, app: App) {
-  const adminBase = deps.chatWebUrl?.replace(/\/$/, "");
+  const adminBase = deps.chatWebUrl && trimTrailingSlashes(deps.chatWebUrl);
   const adminLink = (sessionId: string): string | undefined =>
     adminBase ? adminSessionUrl(adminBase, sessionId) : undefined;
 

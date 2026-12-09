@@ -19,6 +19,7 @@ import {
   type Participant,
   type TranscriptMessage,
 } from "./transcript.ts";
+import { trimTrailingSlashes } from "../../util/text.ts";
 
 type SlackReader = Pick<WebClient, "apiCall">;
 
@@ -232,7 +233,7 @@ function formatMailbox(box: { address: string; name: string }): string {
 
 export function slackPermalink(teamUrl: string, channelId: string, ts: string, threadTs?: string): string | undefined {
   if (!teamUrl) return undefined;
-  const base = `${teamUrl.replace(/\/$/, "")}/archives/${channelId}/p${ts.replace(".", "")}`;
+  const base = `${trimTrailingSlashes(teamUrl)}/archives/${channelId}/p${ts.replace(".", "")}`;
   return threadTs && threadTs !== ts ? `${base}?thread_ts=${threadTs}&cid=${channelId}` : base;
 }
 
