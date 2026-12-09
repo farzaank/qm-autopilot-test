@@ -19,7 +19,7 @@ export function tailSlice(s: string, n: number): string {
 }
 
 export function clampUtf8(text: string, maxBytes: number): string {
-  if (maxBytes <= 0) return "";
+  if (!(maxBytes > 0)) return "";
   const encoded = Buffer.from(text, "utf8");
   if (encoded.length <= maxBytes) return text;
   let end = maxBytes;
