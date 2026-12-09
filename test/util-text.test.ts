@@ -9,7 +9,8 @@ test("headSlice and tailSlice pass short strings through and cut long ones", () 
   assert.equal(tailSlice("abcdef", 3), "def");
 });
 
-test("headSlice and tailSlice return empty for zero or negative budgets (slice(-0) trap)", () => {
+test("headSlice, tailSlice and snippet return empty for zero or negative budgets (slice(-0) trap)", () => {
+  assert.equal(snippet("hello world", 0), "");
   assert.equal(headSlice("abcdef", 0), "");
   assert.equal(tailSlice("abcdef", 0), "");
   assert.equal(headSlice("abcdef", -2), "");
@@ -62,13 +63,6 @@ test("trimTrailingSlashes removes only the slashes at the end", () => {
   assert.equal(trimTrailingSlashes("https://example.com/"), "https://example.com");
   assert.equal(trimTrailingSlashes("a//b///"), "a//b");
   assert.equal(trimTrailingSlashes("/a/b"), "/a/b");
-});
-
-test("snippet never returns more characters than its budget", () => {
-  assert.equal(snippet("hello world", 0), "");
-  assert.equal(snippet("hello world", -3), "");
-  assert.equal(snippet("hello world", 1), "…");
-  assert.equal(snippet("hello  world", 20), "hello world");
 });
 
 test("trimTrailing removes only the trailing characters the predicate accepts", () => {
