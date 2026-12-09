@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { headSlice, tailSlice, jsonbStringify, trimTrailing, trimTrailingSlashes } from "../src/util/text.ts";
+import { headSlice, tailSlice, jsonbStringify, snippet, trimTrailing, trimTrailingSlashes } from "../src/util/text.ts";
 
 test("headSlice and tailSlice pass short strings through and cut long ones", () => {
   assert.equal(headSlice("abc", 5), "abc");
@@ -9,7 +9,8 @@ test("headSlice and tailSlice pass short strings through and cut long ones", () 
   assert.equal(tailSlice("abcdef", 3), "def");
 });
 
-test("headSlice and tailSlice return empty for zero or negative budgets (slice(-0) trap)", () => {
+test("headSlice, tailSlice and snippet return empty for zero or negative budgets (slice(-0) trap)", () => {
+  assert.equal(snippet("hello world", 0), "");
   assert.equal(headSlice("abcdef", 0), "");
   assert.equal(tailSlice("abcdef", 0), "");
   assert.equal(headSlice("abcdef", -2), "");
