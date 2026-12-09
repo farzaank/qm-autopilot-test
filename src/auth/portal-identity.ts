@@ -12,6 +12,7 @@ export interface PortalIdentity {
 
 export const PORTAL_IDENTITY_HEADER = "x-portal-identity";
 
+// Returns a promise of the signed portal identity token encoding the given claims.
 export function mintPortalIdentity(claims: PortalIdentity, secret: string): Promise<string> {
   return mintSignedPayload(claims, secret);
 }
