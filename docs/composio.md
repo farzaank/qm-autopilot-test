@@ -20,7 +20,7 @@ Calls run through the ordinary execute tool. Existing policies inspecting provid
 
 ## Browser callback verification
 
-Enable callback identity verification before production use, including for personal projects. Backend execution isolation alone does not prevent a forwarded consent link from attaching the wrong human’s account. For a project dedicated to one QM deployment, configure Composio's project verifier URL as:
+Enable callback identity verification before production use, including for personal projects. Backend execution isolation alone does not prevent a forwarded consent link from attaching the wrong person's account. For a project dedicated to one QM deployment, configure Composio's project verifier URL as:
 
 ```text
 https://<QM web origin>/api/composio/callback
