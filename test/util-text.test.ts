@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { headSlice, tailSlice, jsonbStringify, trimTrailing, trimTrailingSlashes } from "../src/util/text.ts";
+import { headSlice, snippet, tailSlice, jsonbStringify, trimTrailing, trimTrailingSlashes } from "../src/util/text.ts";
+
+test("snippet returns empty for zero or negative max", () => {
+  assert.equal(snippet("abcdef", 0), "");
+  assert.equal(snippet("abcdef", -3), "");
+  assert.equal(snippet("", 0), "");
+  assert.equal(snippet("abcdef", 4), "abc…");
+});
 
 test("headSlice and tailSlice pass short strings through and cut long ones", () => {
   assert.equal(headSlice("abc", 5), "abc");
