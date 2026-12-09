@@ -41,7 +41,7 @@ Never put a secret in `BROKER_CREDENTIALS` itself; a JSON syntax error can quote
 Unknown fields, a missing secret, a duplicate slug or any invalid value stop the core at startup with an
 error naming the entry. Errors never include secret values.
 
-## Behaviour
+## Behavior
 
 - **Who can use them:** every conversation whose participants all belong to the org, as if the credential
   had an org-wide grant. Admins can't narrow that. Published apps can't use them.
@@ -50,7 +50,7 @@ error naming the entry. Errors never include secret values.
   settings database still holds one with the same slug, and admins can't create, edit or delete a stored
   credential with that slug.
 - **Broker only, everywhere:** decision providers and skill-pack Git auth can't use a deployment credential.
-- **Usage:** broker calls are logged and summarised in Settings like any other credential.
+- **Usage:** broker calls are logged and summarized in Settings like any other credential.
 
 ## The Composio key
 
