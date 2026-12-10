@@ -1,6 +1,7 @@
 import { isTenantId } from "../tenants/context.ts";
 import { mintSignedPayload, verifySignedPayload } from "./signed-token.ts";
 
+/** exp is the token's expiry as a Unix timestamp in milliseconds; verifyPortalIdentity rejects it once nowMs > exp. */
 export interface PortalIdentity {
   p: string;
   authenticatedAs?: string;
