@@ -10,6 +10,7 @@ export interface PortalIdentity {
   exp: number;
 }
 
+/** Request header that carries the signed portal identity token. */
 export const PORTAL_IDENTITY_HEADER = "x-portal-identity";
 
 export function mintPortalIdentity(claims: PortalIdentity, secret: string): Promise<string> {
