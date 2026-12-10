@@ -67,16 +67,16 @@ export function createAwsRoleBroker(opts: AwsRoleBrokerOptions): AwsRoleBroker {
         DurationSeconds: duration,
         Policy: policy,
       });
-      const c = out.Credentials;
-      if (!c?.AccessKeyId || !c.SecretAccessKey || !c.SessionToken) {
+      const stsCreds = out.Credentials;
+      if (!stsCreds?.AccessKeyId || !stsCreds.SecretAccessKey || !stsCreds.SessionToken) {
         throw new Error("aws-role-broker: AssumeRole returned incomplete credentials");
       }
       const creds: VendedAwsCreds = {
-        accessKeyId: c.AccessKeyId,
-        secretAccessKey: c.SecretAccessKey,
-        sessionToken: c.SessionToken,
+        accessKeyId: stsCreds.AccessKeyId,
+        secretAccessKey: stsCreds.SecretAccessKey,
+        sessionToken: stsCreds.SessionToken,
         region: opts.region,
-        expiresAt: c.Expiration ? c.Expiration.getTime() : now() + duration * 1000,
+        expiresAt: stsCreds.Expiration ? stsCreds.Expiration.getTime() : now() + duration * 1000,
       };
       cache.set(sessionName, creds);
       return creds;
