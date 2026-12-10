@@ -24,10 +24,10 @@ function verifyLegacyPayload(token: string, secrets: string[]): unknown | null {
   const dot = token.lastIndexOf(".");
   if (dot <= 0) return null;
   const payload = token.slice(0, dot);
-  const sig = token.slice(dot + 1);
+  const signature = token.slice(dot + 1);
   for (const secret of secrets) {
     const hmac = createHmac("sha256", secret).update(payload).digest();
-    if (!constantTimeEqual(hmac.toString("base64url"), sig) && !constantTimeEqual(hmac.toString("hex"), sig)) continue;
+    if (!constantTimeEqual(hmac.toString("base64url"), signature) && !constantTimeEqual(hmac.toString("hex"), signature)) continue;
     try {
       return JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as unknown;
     } catch {
