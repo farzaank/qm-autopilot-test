@@ -66,8 +66,8 @@ export function createSourceAuth(opts: SourceAuthOptions): SourceAuth {
 
   return {
     async verify(req) {
-      const t = now();
-      const sig = verifySignature(opts.signingSecret, req, t, replayWindowMs);
+      const nowMs = now();
+      const sig = verifySignature(opts.signingSecret, req, nowMs, replayWindowMs);
       if (!sig.ok) return sig;
       const expiresAtMs = req.timestamp * 1000 + replayWindowMs;
       if (!(await dedupe.claim(req.eventId, expiresAtMs))) {
