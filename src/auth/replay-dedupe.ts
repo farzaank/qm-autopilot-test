@@ -11,10 +11,10 @@ export function createPostgresReplayDedupe(connectionString: string): ReplayDedu
   let nextPruneAt = Number.NEGATIVE_INFINITY;
   return {
     async claim(eventId, expiresAtMs) {
-      const t = Date.now();
-      if (t >= nextPruneAt) {
-        nextPruneAt = t + PRUNE_INTERVAL_MS;
-        await pg.query("DELETE FROM source_auth_replay WHERE expires_at < to_timestamp($1 / 1000.0)", [t]);
+      const now = Date.now();
+      if (now >= nextPruneAt) {
+        nextPruneAt = now + PRUNE_INTERVAL_MS;
+        await pg.query("DELETE FROM source_auth_replay WHERE expires_at < to_timestamp($1 / 1000.0)", [now]);
       }
       const res = await pg.query(
         `INSERT INTO source_auth_replay (event_id, expires_at)
