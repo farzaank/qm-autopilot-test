@@ -230,4 +230,5 @@ export async function readNotebook(
 export const canReadNotebook = (
   access: { read: readonly string[]; write?: string; orgWrite?: string },
   scope: string,
-): boolean => access.read.includes(scope) || scope === access.write || scope === access.orgWrite;
+): boolean =>
+  scope !== "" && (access.read.includes(scope) || scope === access.write || scope === access.orgWrite);
