@@ -6,7 +6,7 @@ export function headSlice(s: string, n: number): string {
 }
 
 export function snippet(text: string, max: number): string {
-  if (max <= 0) return "";
+  if (!(max > 0)) return "";
   const oneLine = text.replace(/\s+/g, " ").trim();
   return oneLine.length <= max ? oneLine : `${headSlice(oneLine, max - 1).trimEnd()}…`;
 }
