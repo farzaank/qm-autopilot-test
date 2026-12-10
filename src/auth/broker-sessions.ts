@@ -16,7 +16,7 @@ export interface BrokerSessionStore {
 const hash = (token: string): string => createHash("sha256").update(token).digest("hex");
 
 export function createPostgresBrokerSessions(connectionString: string): BrokerSessionStore {
-  const pg = createPgPool(connectionString);
+  const pool = createPgPool(connectionString);
   const session = (row: Record<string, unknown>): BrokerSession => ({
     email: String(row.email),
     authTime: Math.floor(new Date(String(row.authenticated_at)).getTime() / 1000),
@@ -25,8 +25,8 @@ export function createPostgresBrokerSessions(connectionString: string): BrokerSe
   return {
     async create(email, idleS, absoluteS) {
       const token = randomBytes(32).toString("base64url");
-      await pg.query("DELETE FROM auth_broker_sessions WHERE expires_at <= now()");
-      const result = await pg.query(
+      await pool.query("DELETE FROM auth_broker_sessions WHERE expires_at <= now()");
+      const result = await pool.query(
         `INSERT INTO auth_broker_sessions (token_hash, email, expires_at, absolute_expires_at, idle_seconds)
          VALUES ($1, $2, now() + $3 * interval '1 second', now() + $4 * interval '1 second', $3)
          RETURNING email, authenticated_at, expires_at`,
@@ -35,7 +35,7 @@ export function createPostgresBrokerSessions(connectionString: string): BrokerSe
       return { ...session(result.rows[0]!), token };
     },
     async use(token) {
-      const result = await pg.query(
+      const result = await pool.query(
         `UPDATE auth_broker_sessions
          SET expires_at = LEAST(absolute_expires_at, now() + idle_seconds * interval '1 second')
          WHERE token_hash = $1 AND expires_at > now() AND absolute_expires_at > now()
@@ -45,7 +45,7 @@ export function createPostgresBrokerSessions(connectionString: string): BrokerSe
       return result.rows[0] ? session(result.rows[0]) : null;
     },
     async revoke(email) {
-      await pg.query("DELETE FROM auth_broker_sessions WHERE email = $1", [email]);
+      await pool.query("DELETE FROM auth_broker_sessions WHERE email = $1", [email]);
     },
   };
 }
