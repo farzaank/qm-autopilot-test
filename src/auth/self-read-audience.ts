@@ -21,17 +21,17 @@ export function selfReadAudience(
   principalId: string,
 ): SelfReadAudience {
   if (!capability) return { inOwnPrivate: true, internalRoom: false };
-  const internal = internalDeliveryAudience(capability);
+  const internalDelivery = internalDeliveryAudience(capability);
   const audience = capability.audienceScopeId ?? capability.destination?.audienceScopeId;
-  if (internal && ownPrivateConversation(principalId, capability.scopeId, audience)) {
+  if (internalDelivery && ownPrivateConversation(principalId, capability.scopeId, audience)) {
     return { inOwnPrivate: true, internalRoom: false };
   }
-  const ownSystemScope = internal && isSystemActor(principalId) && audience === scopeId("personal", principalId);
+  const ownSystemScope = internalDelivery && isSystemActor(principalId) && audience === scopeId("personal", principalId);
   const isRoom = audience !== undefined && parseScopeId(audience).kind !== "personal";
   const roomScope = isRoom || ownSystemScope ? audience : undefined;
   return {
     inOwnPrivate: false,
     ...(roomScope ? { roomScope } : {}),
-    internalRoom: internal && isRoom,
+    internalRoom: internalDelivery && isRoom,
   };
 }
