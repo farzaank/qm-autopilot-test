@@ -1,5 +1,6 @@
 import { createPgPool } from "../persistence/pg-pool.ts";
 
+/** Claims each inbound event id once so a replayed webhook delivery is rejected until it expires. */
 export interface ReplayDedupe {
   claim(eventId: string, expiresAtMs: number): Promise<boolean>;
 }
