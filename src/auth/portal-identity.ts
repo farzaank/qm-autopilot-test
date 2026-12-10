@@ -16,6 +16,7 @@ export function mintPortalIdentity(claims: PortalIdentity, secret: string): Prom
   return mintSignedPayload(claims, secret);
 }
 
+/** Returns null (never throws) when the signature is bad or the token has expired (nowMs > exp). */
 export async function verifyPortalIdentity(
   token: string,
   secret: string,
