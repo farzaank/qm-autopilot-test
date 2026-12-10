@@ -12,6 +12,7 @@ export interface PortalIdentity {
 
 export const PORTAL_IDENTITY_HEADER = "x-portal-identity";
 
+/** Signs the claims it is given; it does not check them. */
 export function mintPortalIdentity(claims: PortalIdentity, secret: string): Promise<string> {
   return mintSignedPayload(claims, secret);
 }
