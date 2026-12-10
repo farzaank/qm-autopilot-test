@@ -49,7 +49,8 @@ export function verifySignature(
   if (!Number.isFinite(req.timestamp)) {
     return { ok: false, reason: "invalid timestamp" };
   }
-  if (Math.abs(now - req.timestamp * 1000) > replayWindowMs) {
+  const ageMs = Math.abs(now - req.timestamp * 1000);
+  if (ageMs > replayWindowMs) {
     return { ok: false, reason: "stale timestamp (replay protection)" };
   }
   if (![secret].flat().some((s) => constantTimeEqual(signRequest(s, req.timestamp, req.body), req.signature))) {
