@@ -38,7 +38,7 @@ Tell your coding agent of choice `Let's deploy https://github.com/yc-software/qm
 
 An easy way to run QM yourself is with [DigitalOcean](https://marketplace.digitalocean.com/apps/yc-qm), [E2B](https://e2b.dev/docs/agents/qm), [Render](https://render.com/docs/deploy-yc-qm), or [Superserve](https://docs.superserve.ai/integrations/agent-platforms/qm).
 
-If you'd rather a fully hosted option, you can try [Agent 37](https://www.agent37.com/qm).
+If you'd rather have a fully hosted option, you can try [Agent 37](https://www.agent37.com/qm).
 
 If you're an infra provider interested in offering a hosted version of QM, feel free to reach out.
 
