@@ -16,6 +16,7 @@ export async function canAdministerLoop(
   scopeManagers = false,
 ): Promise<boolean> {
   const { actorId } = actor;
+  if (actorId === "") return false;
   if (!(await personOrOwningBot(actor, async () => app.samePerson(loop.owner, actorId), loop))) return false;
   if (await app.membershipControlsScope(loop.ownerScopeId)) return app.managesScope(actorId, loop.ownerScopeId);
   if (await app.samePerson(loop.owner, actorId)) return true;
